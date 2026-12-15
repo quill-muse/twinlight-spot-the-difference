@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight — Spot the Difference</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>Twinlight</h1>
+        <p id="sceneLabel">Seaside Market · Scene 1 of 5</p>
+      </div>
+    </div>
+    <div class="counter" aria-live="polite">
+      <strong id="foundCount">0 / 7 found</strong>
+      <span id="leftCount">7 differences left</span>
+      <div id="pips" aria-hidden="true"></div>
+    </div>
+    <div class="timerBox">
+      <div class="timerTop"><span>TIME</span><strong id="timerText">2:30</strong></div>
+      <div class="timerTrack"><div id="timerBar"></div></div>
+      <div class="scoreLine"><span id="scoreText">Score 0</span><span id="streakText"></span></div>
+    </div>
+    <nav class="controls">
+      <button id="hintBtn" type="button">Hint <b id="hintCount">3</b><kbd>H</kbd></button>
+      <button id="pauseBtn" type="button">Pause<kbd>P</kbd></button>
+      <button id="restartBtn" type="button">Restart<kbd>R</kbd></button>
+    </nav>
+  </header>
+
+  <section id="stage">
+    <figure class="panelWrap">
+      <figcaption>ORIGINAL</figcaption>
+      <canvas id="panelA" width="1120" height="840" aria-label="Original picture. Click a difference."></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="panelWrap">
+      <figcaption>THE TWIN</figcaption>
+      <canvas id="panelB" width="1120" height="840" aria-label="Twin picture. Click a difference."></canvas>
+    </figure>
+
+    <div id="overlay">
+      <div class="card">
+        <p class="eyebrow" id="overlayEyebrow">A SPOT-THE-DIFFERENCE HUNT</p>
+        <h2 id="overlayTitle">Two pictures.<br>Almost twins.</h2>
+        <p id="overlayBody">Five hand-drawn places, each hiding 7–10 quiet changes.
+        Click either picture where they disagree. A wrong click costs 5 seconds —
+        a sharp eye earns a streak.</p>
+        <div class="sceneChips" id="sceneChips"></div>
+        <button id="overlayBtn" type="button">Start the hunt</button>
+        <p class="keys">Mouse / touch to mark · <kbd>H</kbd> hint · <kbd>P</kbd> pause ·
+        arrow keys move the reticle, <kbd>Enter</kbd> marks</p>
+      </div>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </section>
+
+  <footer>
+    <span id="message">Compare the twins — click a spot where they disagree.</span>
+    <span class="footKeys">Wrong click −5s · Hint pulses a region · Finish fast for a time bonus</span>
+  </footer>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
